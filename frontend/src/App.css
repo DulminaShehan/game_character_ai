@@ -27,6 +27,9 @@
   
   --success: #10b981;
   --accent: #8b5cf6;
+  --download: #06b6d4;
+  --download-hover: #0891b2;
+  --download-glow: rgba(6, 182, 212, 0.4);
   
   --border-radius: 16px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -318,6 +321,19 @@ body {
 
 .btn-secondary:not(:disabled):hover {
   box-shadow: 0 12px 32px var(--secondary-glow);
+}
+
+.btn-download {
+  background: linear-gradient(135deg, var(--download) 0%, var(--download-hover) 100%);
+  color: white;
+  box-shadow: 0 8px 24px var(--download-glow);
+  width: 100%;
+  max-width: 400px;
+  margin: 2rem auto 0;
+}
+
+.btn-download:hover {
+  box-shadow: 0 12px 32px var(--download-glow);
 }
 
 .btn.loading {

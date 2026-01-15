@@ -57,6 +57,18 @@ function App() {
     }, 3000);
   };
 
+  const handleDownload = () => {
+    if (!resultImage) return;
+
+    const link = document.createElement('a');
+    link.href = resultImage;
+    link.download = `game-character-${Date.now()}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setMessage('Image downloaded successfully!');
+  };
+
   return (
     <div className={`app ${darkMode ? 'dark' : 'light'}`}>
       <div className="container">
@@ -145,6 +157,12 @@ function App() {
                 <img src={resultImage} alt="Result" className="result-image" />
                 <div className="result-badge">AI Enhanced</div>
               </div>
+              <button
+                className="btn btn-download"
+                onClick={handleDownload}
+              >
+                ⬇️ Download Character
+              </button>
             </section>
           )}
         </main>
